@@ -18,16 +18,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout ZAND DIGITAL site
         uses: actions/checkout@v4
+
+      - name: Checkout upstream Afterglow
+        uses: actions/checkout@v4
+        with:
+          repository: well0nez/afterglow-web
+          ref: main
+          path: afterglow-source
+
+      - name: Vendor Afterglow for same-origin offline cache
+        run: |
+          mkdir -p afterglow
+          cp -a afterglow-source/. afterglow/
+          rm -rf afterglow/.git
+          echo "Vendored Afterglow revision:"
+          git -C afterglow-source rev-parse HEAD
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
   deploy:
     environment:
       name: github-pages
