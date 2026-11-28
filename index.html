@@ -1,35 +1,90 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b14">
-<meta name="description" content="لانچر اختصاصی ZAND DIGITAL برای انتخاب هاست پلی‌استیشن ۴">
-<title>ZAND DIGITAL | PS4 Host</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="هاست اختصاصی پلی‌استیشن ۴ فروشگاه زند دیجیتال">
+<title>ZAND DIGITAL | PS4 HOST</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345a,transparent 55%),#070b14;color:#eef6ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-main{width:min(960px,92%);margin:auto;padding:30px 0}.brand{text-align:center;margin:8px 0 25px}.logo{display:inline-grid;place-items:center;width:76px;height:76px;border:1px solid #287bb0;border-radius:22px;background:#101c2c;box-shadow:0 0 35px #078de633;font-size:30px;font-weight:900;letter-spacing:-3px}.logo i{color:#ff334d;font-style:normal}.brand h1{font-size:clamp(25px,5vw,40px);margin:14px 0 7px;letter-spacing:2px}.brand p{color:#9aabc1}
-.hero,.panel{background:linear-gradient(145deg,#111d2e,#0b1220);border:1px solid #263750;border-radius:20px;padding:22px;margin:18px 0}.hero{text-align:center}.hero p{line-height:2;font-size:14px;color:#9aabc1}.status{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:99px;background:#123322;color:#9df0b6;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}.version{display:block;text-decoration:none;text-align:center;border:1px solid #2b3c55;border-radius:15px;background:#0b1422;color:#fff;padding:18px 10px;font:inherit;transition:.15s}.version:hover,.version:focus{border-color:#16a8ff;box-shadow:0 0 20px #159ff533;outline:none}.version strong{display:block;font-size:21px;direction:ltr}.version small{display:block;color:#9eb0c8;margin-top:8px;font-size:11px;line-height:1.8}
-.note{padding:14px;border-radius:12px;line-height:2;font-size:12px;margin-top:15px}.warning{border-right:3px solid #e7aa3b;background:#241d12;color:#f4d9a1}.info{border-right:3px solid #279bdb;background:#0d2030;color:#b8e3ff}.footer{text-align:center;color:#8294ac;font-size:12px;line-height:2;margin-top:24px}.footer b{color:#dcecff}.credits{font-size:11px;color:#8294ac;text-align:center;line-height:2;margin:16px 0}
-@media(max-width:500px){main{padding-top:20px}.hero,.panel{padding:16px}.grid{grid-template-columns:repeat(2,1fr)}}
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--line:#252c38;--muted:#9aa5b5;--red:#ed3348;--white:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#35131c 0,transparent 48%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+main{width:min(920px,92%);margin:auto;padding:28px 0 24px}
+header{text-align:center;padding:12px 0 24px}
+.logo{width:68px;height:68px;margin:auto;border:1px solid #6c2732;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#1a1d25,#0e1016);font-size:29px;font-weight:900;letter-spacing:-4px;box-shadow:0 12px 38px #ed334822}
+.logo span{color:var(--red)}
+h1{font-size:clamp(25px,5vw,39px);letter-spacing:2px;margin:13px 0 6px}
+header p{margin:0;color:var(--muted);font-size:13px}
+.hero,.panel{background:linear-gradient(145deg,#151a23,#10141b);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}
+.hero{text-align:center}
+.eyebrow{font-size:11px;color:#ff8794;letter-spacing:1.5px}
+.hero h2{font-size:21px;margin:10px 0}
+.hero p{font-size:13px;line-height:2;color:#b1bac8;margin:0}
+.pill{display:inline-block;margin-top:13px;padding:7px 12px;border:1px solid #51303a;border-radius:99px;color:#ff9aa5;font-size:11px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.version{display:block;text-decoration:none;color:var(--white);text-align:center;padding:17px 9px;border-radius:13px;border:1px solid #303846;background:#0b0f16;transition:border-color .15s,transform .15s}
+.version:hover,.version:focus{border-color:var(--red);outline:none;transform:translateY(-2px)}
+.version strong{display:block;font-size:23px;direction:ltr}
+.version small{display:block;color:#aab4c3;font-size:10px;line-height:1.8;margin-top:7px}
+.version em{display:inline-block;font-style:normal;font-size:9px;color:#ff9aa5;margin-top:7px}
+.info,.warn{font-size:11px;line-height:2;padding:12px 14px;border-radius:11px;margin-top:14px}
+.info{background:#121c27;border-right:3px solid #528db8;color:#c5dced}
+.warn{background:#24191a;border-right:3px solid #d88a42;color:#f0d2b4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.step{background:#0b1017;border:1px solid #252e3b;border-radius:11px;padding:12px;text-align:center}
+.step b{display:block;color:#ff7181;font-size:12px;margin-bottom:6px}
+.step span{font-size:10px;color:#b5bfcc;line-height:1.8}
+footer{text-align:center;color:#8f9aaa;font-size:11px;line-height:2.1;margin-top:22px}
+footer b{color:#e7ebf2}
+footer a{color:#ff8794;text-decoration:none}
+@media(max-width:520px){main{padding-top:17px}.hero,.panel{padding:16px}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body><main>
-<header class="brand"><div class="logo"><i>Z</i>D</div><h1>ZAND DIGITAL</h1><p>مرجع تخصصی بازی و خدمات کنسول</p></header>
-<section class="hero"><h2>هاست پلی‌استیشن ۴</h2><p>ورژن دقیق سیستم‌عامل کنسول را انتخاب کنید. مسیرهای مربوط به فریمورهای جدیدتر از میزبان Afterglow استفاده می‌کنند.</p><span class="status">لانچر اختصاصی ZAND DIGITAL</span></section>
-<section class="panel"><h3 style="margin:0">انتخاب نسخه سیستم‌عامل</h3>
-<div class="grid">
-<a class="version" href="https://eddieygaming.github.io/ps4aio/900/version-selector.html"><strong>9.00</strong><small>PSFree + Lapse<br>مسیر میزبان 9.00–9.60</small></a>
-<a class="version" href="https://eddieygaming.github.io/ps4aio/css/version-selector.html"><strong>11.00</strong><small>CSSFontFace / UAF<br>مسیر میزبان 6.00–11.02</small></a>
-<a class="version" href="https://eddieygaming.github.io/ps4aio/slopkit/version-selector.html"><strong>12.02</strong><small>Slopkit<br>مسیر میزبان 11.00–13.00</small></a>
-<a class="version" href="https://eddieygaming.github.io/ps4aio/slopkit/version-selector.html"><strong>12.52</strong><small>Slopkit<br>مسیر میزبان 11.00–13.00</small></a>
-<a class="version" href="https://eddieygaming.github.io/ps4aio/slopkit/version-selector.html"><strong>13.00</strong><small>Slopkit<br>مسیر میزبان 11.00–13.00</small></a>
-<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>14.00</strong><small>Afterglow<br>انتخاب GoldHEN یا ps4-hen</small></a>
-<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>14.02</strong><small>Afterglow<br>پشتیبانی اعلام‌شده از 14.02</small></a>
-</div>
-<div class="note info"><b>نحوه استفاده:</b> از مرورگر خود PS4 همین سایت را باز کنید و فریمور دقیق دستگاه را انتخاب کنید. برای 14.00 و 14.02 صفحه رسمی Afterglow باز می‌شود؛ در آنجا GoldHEN یا ps4-hen را انتخاب و طبق راهنمای همان صفحه عمل کنید. بعد از هر بار خاموش و روشن کردن کنسول، اجرای مجدد جیلبریک لازم است.</div>
-<div class="note warning"><b>هشدار مهم:</b> جیلبریک کرنل ممکن است باعث هنگ یا خاموشی کنسول شود. قبل از اجرا بازی و برنامه باز را ببندید و از سیوها پشتیبان بگیرید. اگر صفحه خطا داد یا کنسول هنگ کرد، پشت سر هم تلاش نکنید؛ راهنمای Afterglow را بخوانید و در صورت نیاز کنسول را کامل خاموش و روشن کنید. این لانچر فقط مسیر پروژه‌های بالادستی را معرفی می‌کند و فایل‌های exploit را در مخزن ZAND DIGITAL کپی نکرده است.</div>
+<body>
+<main>
+<header>
+<div class="logo"><span>Z</span>D</div>
+<h1>ZAND DIGITAL</h1>
+<p>مرجع تخصصی بازی و خدمات کنسول</p>
+</header>
+<section class="hero">
+<div class="eyebrow">PLAYSTATION 4 · HOST</div>
+<h2>هاست اختصاصی پلی‌استیشن ۴</h2>
+<p>نسخه دقیق سیستم‌عامل کنسول را انتخاب کنید تا به میزبان سازگار هدایت شوید.</p>
+<div class="pill">نسخه اختصاصی فروشگاه زند دیجیتال</div>
 </section>
-<div class="credits">میزبان فریمورهای 9 تا 13: <a style="color:#80cfff" href="https://github.com/eddieygaming/ps4aio">ps4aio</a><br>میزبان فریمورهای 12.00 تا 14.02: <a style="color:#80cfff" href="https://github.com/well0nez/afterglow-web">Afterglow (well0nez / m0zz)</a><br>این پروژه مستقل است و وابستگی رسمی به Sony ندارد.</div>
-<footer class="footer"><b>فروشگاه زند دیجیتال | ZAND DIGITAL</b><br>سنندج، خیابان فردوسی، پشت پاساژ آشنا، پاساژ خالص، طبقه بالا، واحد ۴۱<br>تلفن: 09187839530 · Instagram: zand_digital</footer>
-</main></body></html>
+<section class="panel">
+<h3>انتخاب فریمور دستگاه</h3>
+<p class="sub">فقط نسخه‌هایی را انتخاب کنید که دقیقاً با System Software کنسول شما مطابقت دارند.</p>
+<div class="grid">
+<a class="version" href="https://eddieygaming.github.io/ps4aio/900/version-selector.html"><strong>9.00</strong><small>PSFree / Lapse<br>میزبان PS4 AIO</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://eddieygaming.github.io/ps4aio/css/version-selector.html"><strong>11.00</strong><small>CSSFontFace / UAF<br>میزبان PS4 AIO</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>12.02</strong><small>Afterglow<br>GoldHEN / PS4-HEN</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>12.52</strong><small>Afterglow<br>GoldHEN / PS4-HEN</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>13.00</strong><small>Afterglow<br>GoldHEN / PS4-HEN</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>14.00</strong><small>Afterglow<br>GoldHEN / PS4-HEN</small><em>ورود به میزبان</em></a>
+<a class="version" href="https://well0nez.github.io/afterglow-web/"><strong>14.02</strong><small>Afterglow<br>GoldHEN / PS4-HEN</small><em>ورود به میزبان</em></a>
+</div>
+<div class="info"><b>راهنمای سریع:</b> مرورگر PS4 را باز کنید، آدرس هاست را وارد کنید و فریمور دقیق دستگاه را بزنید. در صفحه Afterglow می‌توانید GoldHEN یا ps4-hen را انتخاب کنید. بعد از هر بار راه‌اندازی مجدد کنسول، اجرای دوباره جیلبریک لازم است.</div>
+<div class="warn"><b>وضعیت فعلی این نسخه:</b> این صفحه لانچر برند ZAND DIGITAL است و مسیر میزبان‌های بالادستی را باز می‌کند؛ هنوز فایل‌های exploit و payload داخل همین دامنه میزبانی و برای استفاده آفلاین cache نشده‌اند. بنابراین تا زمان تکمیل و تست cache مستقل، برای اجرای جیلبریک به اینترنت نیاز دارید. از فریمورهای خارج از فهرست بدون میزبان تأییدشده استفاده نکنید.</div>
+</section>
+<section class="panel">
+<h3>روش استفاده</h3>
+<div class="steps">
+<div class="step"><b>۱ · بررسی نسخه</b><span>از Settings نسخه دقیق سیستم‌عامل را ببینید.</span></div>
+<div class="step"><b>۲ · انتخاب میزبان</b><span>کارت همان نسخه را از همین صفحه باز کنید.</span></div>
+<div class="step"><b>۳ · اجرای مجدد</b><span>پس از هر خاموش و روشن شدن، جیلبریک باید دوباره اجرا شود.</span></div>
+</div>
+</section>
+<footer>
+<b>فروشگاه زند دیجیتال | ZAND DIGITAL</b><br>
+سنندج، خیابان فردوسی، پشت پاساژ آشنا، پاساژ خالص، طبقه بالا، واحد ۴۱<br>
+تلفن: 09187839530 · Instagram: <a href="https://instagram.com/zand_digital">zand_digital</a><br>
+<a href="https://github.com/Zanddigital/-zand-digital-ps4-host">مخزن رسمی پروژه در GitHub</a>
+</footer>
+</main>
+</body>
+</html>
