@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="هاست اختصاصی ZAND DIGITAL برای پلی‌استیشن ۴">
+<title>ZAND DIGITAL | PS4 Host</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345a,transparent 55%),#070b14;color:#eef6ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+main{width:min(960px,92%);margin:auto;padding:35px 0}.brand{text-align:center;margin:8px 0 28px}.logo{display:inline-grid;place-items:center;width:76px;height:76px;border:1px solid #287bb0;border-radius:22px;background:#101c2c;box-shadow:0 0 35px #078de633;font-size:30px;font-weight:900;letter-spacing:-3px}.logo i{color:#ff334d;font-style:normal}.brand h1{font-size:clamp(25px,5vw,40px);margin:14px 0 7px;letter-spacing:2px}.brand p{color:#9aabc1}
+.hero,.panel{background:linear-gradient(145deg,#111d2e,#0b1220);border:1px solid #263750;border-radius:20px;padding:22px;margin:18px 0}.hero{text-align:center}.hero p{line-height:2;font-size:14px;color:#9aabc1}.status{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:99px;background:#302512;color:#ffd27b;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}.version{border:1px solid #2b3c55;border-radius:15px;background:#0b1422;color:#fff;padding:18px 10px;cursor:pointer;font:inherit}.version:hover,.version[aria-pressed=true]{border-color:#16a8ff;box-shadow:0 0 20px #159ff533}.version strong{display:block;font-size:21px;direction:ltr}.version small{display:block;color:#9eb0c8;margin-top:8px;font-size:11px}
+.detail{display:none;margin-top:16px;padding:15px;border-radius:12px;background:#08111e;border:1px solid #263a53;line-height:2;font-size:13px;color:#c5d5e8}.detail.show{display:block}
+.notice{border-right:3px solid #e7aa3b;background:#241d12;padding:13px 15px;border-radius:10px;color:#f4d9a1;font-size:12px;line-height:2;margin-top:18px}.footer{text-align:center;color:#8294ac;font-size:12px;line-height:2;margin-top:24px}.footer b{color:#dcecff}
+@media(max-width:500px){main{padding-top:22px}.hero,.panel{padding:16px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="logo"><i>Z</i>D</div><h1>ZAND DIGITAL</h1><p>مرجع تخصصی بازی و خدمات کنسول</p></header>
+<section class="hero"><h2>هاست اختصاصی پلی‌استیشن ۴</h2><p>نسخه سیستم‌عامل دستگاه خود را انتخاب کنید تا وضعیت پیکربندی نمایش داده شود.</p><span class="status">رابط اولیه آماده است — payload هنوز اضافه نشده</span></section>
+<section class="panel"><h3 style="margin:0">انتخاب نسخه سیستم‌عامل</h3><div class="grid" id="versions">
+<button class="version" data-v="9.00" aria-pressed="false"><strong>9.00</strong><small>مشاهده وضعیت</small></button>
+<button class="version" data-v="11.00" aria-pressed="false"><strong>11.00</strong><small>مشاهده وضعیت</small></button>
+<button class="version" data-v="12.02" aria-pressed="false"><strong>12.02</strong><small>مشاهده وضعیت</small></button>
+<button class="version" data-v="12.52" aria-pressed="false"><strong>12.52</strong><small>مشاهده وضعیت</small></button>
+<button class="version" data-v="13.00" aria-pressed="false"><strong>13.00</strong><small>مشاهده وضعیت</small></button>
+<button class="version" data-v="14.00" aria-pressed="false"><strong>14.00</strong><small>مشاهده وضعیت</small></button>
+</div><div class="detail" id="detail" role="status" aria-live="polite"></div>
+<div class="notice"><b>توجه:</b> این نسخه فقط رابط کاربری سایت است. فایل‌های معتبر exploit و payload و پیکربندی سازگار هر فریمور هنوز اضافه و روی کنسول واقعی آزمایش نشده‌اند؛ بنابراین فعلاً اجرای جلبریک یا فعال‌سازی آفلاین انجام نمی‌دهد.</div>
+</section>
+<footer class="footer"><b>فروشگاه زند دیجیتال | ZAND DIGITAL</b><br>سنندج، خیابان فردوسی، پشت پاساژ آشنا، پاساژ خالص، طبقه بالا، واحد ۴۱<br>تلفن: 09187839530 · Instagram: zand_digital</footer>
+</main>
+<script>
+const detail=document.getElementById('detail');
+document.querySelectorAll('.version').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.version').forEach(b=>b.setAttribute('aria-pressed','false'));
+ button.setAttribute('aria-pressed','true');detail.classList.add('show');
+ detail.textContent='نسخه '+button.dataset.v+' انتخاب شد. رابط این نسخه آماده است، اما payload سازگار هنوز اضافه و روی کنسول آزمایش نشده است.';
+}));
+</script></body></html>
