@@ -23,7 +23,7 @@ header p{margin:0;color:var(--muted);font-size:13px}
 .hero p{font-size:13px;line-height:2;color:#b1bac8;margin:0}
 .pill{display:inline-block;margin-top:13px;padding:7px 12px;border:1px solid #51303a;border-radius:99px;color:#ff9aa5;font-size:11px}
 .auto-launch{display:block;width:min(100%,390px);margin:18px auto 0;padding:15px 18px;border:1px solid #ed3348;border-radius:12px;background:linear-gradient(135deg,#a9142b,#ed3348);color:#fff;font:700 15px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px #ed334833}
-.auto-launch:focus{outline:2px solid #fff;outline-offset:3px}
+.auto-launch:focus{outline:2px solid #fff;outline-offset:3px}\n.unified-launch{display:block;width:min(100%,520px);margin:14px auto 8px;padding:17px 18px;border:1px solid #ff8794;border-radius:14px;background:linear-gradient(120deg,#8d1022,#ed3348 55%,#7d101f);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 10px 28px #ed334833}\n.unified-launch small{display:block;margin-top:7px;font-size:11px;font-weight:400;color:#ffe1e5;line-height:1.8}
 #autoHostStatus{min-height:22px;margin-top:10px;color:#ffb1ba;font-size:11px;line-height:1.8}
 .panel h3{margin:0 0 6px;font-size:16px}
 .sub{color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 15px}
@@ -67,7 +67,7 @@ footer a{color:#ff8794;text-decoration:none}
 <div class="eyebrow">PLAYSTATION 4 · HOST</div>
 <h2>هاست اختصاصی پلی‌استیشن ۴</h2>
 <p>نسخه دقیق سیستم‌عامل کنسول را انتخاب کنید تا به میزبان سازگار هدایت شوید.</p>
-<div class="pill">نسخه اختصاصی فروشگاه زند دیجیتال</div>
+<div class="pill">نسخه اختصاصی فروشگاه زند دیجیتال</div>\n<a class="unified-launch" href="g2all/">هاست یکپارچه پلی‌استیشن ۴ · انتخاب خودکار فریمور<small>میزبان واحد با پشتیبانی نسخه‌های مشخص‌شده از 5.05 تا 14.02 · نصب کش اختصاصی</small></a>
 <button class="auto-launch" type="button" onclick="autoDetectHost()">تشخیص خودکار فریمور و ورود به هاست</button>
 <p id="autoHostStatus" aria-live="polite">روی مرورگر خود PS4 بزنید؛ نسخه دستگاه به‌صورت خودکار تشخیص داده می‌شود.</p>
 </section>
@@ -105,30 +105,26 @@ footer a{color:#ff8794;text-decoration:none}
 <script>
 function autoDetectHost() {
   var ua = navigator.userAgent || "";
-  var match = ua.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/i);
+  var match = ua.match(/PlayStation\\s+4[\\/ ]([\\d.]+)/i);
   var status = document.getElementById("autoHostStatus");
   if (!match) {
-    status.textContent = "فریمور از این مرورگر قابل تشخیص نیست. لطفاً از مرورگر خود PS4 وارد شوید یا نسخه را از کارت‌های پایین انتخاب کنید.";
+    status.textContent = "فریمور از این مرورگر قابل تشخیص نیست. برای انتخاب خودکار، این صفحه را در مرورگر PS4 باز کنید.";
     return;
   }
-  var firmware = parseFloat(match[1] + "." + match[2]);
-  if (firmware >= 9.00 && firmware <= 9.60) {
-    localStorage.setItem("selectedGoldHENVersion", "v2.4b18.12");
-    status.textContent = "فریمور " + firmware.toFixed(2) + " شناسایی شد؛ در حال باز کردن میزبان آفلاین PSFree...";
-    window.location.href = "ps4aio/900/cache.html";
+  var fw = parseFloat(match[1]);
+  var supported = fw === 5.05 || fw === 5.07 ||
+    (fw >= 7.00 && fw <= 8.52) ||
+    (fw >= 9.00 && fw <= 9.60) ||
+    (fw >= 10.00 && fw <= 11.02) ||
+    (fw >= 11.50 && fw <= 12.02) ||
+    (fw >= 12.50 && fw <= 13.00) ||
+    (fw >= 13.02 && fw <= 14.02);
+  if (!supported) {
+    status.textContent = "فریمور " + match[1] + " در فهرست پشتیبانی میزبان یکپارچه نیست.";
     return;
   }
-  if (firmware >= 6.00 && firmware <= 11.02) {
-    status.textContent = "فریمور " + firmware.toFixed(2) + " شناسایی شد؛ در حال باز کردن میزبان CSSFontFace...";
-    window.location.href = "ps4aio/css/latest/index.html";
-    return;
-  }
-  if (firmware >= 12.00 && firmware <= 14.02) {
-    status.textContent = "فریمور " + firmware.toFixed(2) + " شناسایی شد؛ در حال باز کردن میزبان Afterglow...";
-    window.location.href = "afterglow/index.html";
-    return;
-  }
-  status.textContent = "فریمور " + firmware.toFixed(2) + " در میزبان فعلی پشتیبانی نمی‌شود. لطفاً از اجرای اکسپلویت خودداری کنید.";
+  status.textContent = "فریمور " + match[1] + " شناسایی شد؛ میزبان یکپارچه در حال باز شدن است...";
+  window.location.href = "g2all/";
 }
 </script>
 
