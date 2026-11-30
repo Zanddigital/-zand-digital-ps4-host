@@ -105,7 +105,7 @@ footer a{color:#ff8794;text-decoration:none}
 <script>
 function autoDetectHost() {
   var ua = navigator.userAgent || "";
-  var match = ua.match(/PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/i);
+  var match = ua.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/i);
   var status = document.getElementById("autoHostStatus");
   if (!match) {
     status.textContent = "فریمور از این مرورگر قابل تشخیص نیست. لطفاً از مرورگر خود PS4 وارد شوید یا نسخه را از کارت‌های پایین انتخاب کنید.";
