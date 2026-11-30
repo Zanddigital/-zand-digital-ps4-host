@@ -62,6 +62,9 @@ jobs:
         run: |
           mkdir -p g2all third-party-licenses
           cp -a goldhen-source/dist/g2all/. g2all/
+          # AppCache manifests reference these shared assets one directory above /g2all.
+          cp -a goldhen-source/dist/img.jpg ./img.jpg
+          cp -a goldhen-source/dist/style.css ./style.css
           cp -a goldhen-source/licenses/. third-party-licenses/
           echo "Unified host source revision:"
           git -C goldhen-source rev-parse HEAD
