@@ -28,6 +28,21 @@ jobs:
           ref: main
           path: afterglow-source
 
+      - name: Checkout upstream PS4 AIO
+        uses: actions/checkout@v4
+        with:
+          repository: eddieygaming/ps4aio
+          ref: main
+          path: ps4aio-source
+
+      - name: Vendor PS4 AIO for same-origin offline cache
+        run: |
+          mkdir -p ps4aio
+          cp -a ps4aio-source/. ps4aio/
+          rm -rf ps4aio/.git
+          echo "Vendored PS4 AIO revision:"
+          git -C ps4aio-source rev-parse HEAD
+
       - name: Vendor Afterglow for same-origin offline cache
         run: |
           mkdir -p afterglow
