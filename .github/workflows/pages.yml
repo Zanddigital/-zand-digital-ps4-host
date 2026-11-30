@@ -51,6 +51,21 @@ jobs:
           echo "Vendored Afterglow revision:"
           git -C afterglow-source rev-parse HEAD
 
+      - name: Checkout unified GoldHEN host
+        uses: actions/checkout@v4
+        with:
+          repository: patnawa/GoldhenPS4
+          ref: main
+          path: goldhen-source
+
+      - name: Vendor unified firmware host and upstream notices
+        run: |
+          mkdir -p g2all third-party-licenses
+          cp -a goldhen-source/dist/g2all/. g2all/
+          cp -a goldhen-source/licenses/. third-party-licenses/
+          echo "Unified host source revision:"
+          git -C goldhen-source rev-parse HEAD
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
