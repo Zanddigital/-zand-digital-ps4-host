@@ -43,6 +43,20 @@ jobs:
           echo "Vendored PS4 AIO revision:"
           git -C ps4aio-source rev-parse HEAD
 
+      - name: Fix PS4 AIO firmware-selector fallback route
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for rel in ("900/version-selector.html", "css/version-selector.html"):
+              page = Path("ps4aio") / rel
+              source = page.read_text(encoding="utf-8")
+              old = "return '/webkit/';"
+              if old not in source:
+                  raise SystemExit(f"Expected fallback route not found in {page}")
+              page.write_text(source.replace(old, "return '../index.html';", 1), encoding="utf-8")
+              print(f"Fixed fallback route in {page}")
+          PY
+
       - name: Vendor Afterglow for same-origin offline cache
         run: |
           mkdir -p afterglow
