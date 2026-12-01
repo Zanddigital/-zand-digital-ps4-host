@@ -124,7 +124,17 @@ function autoDetectHost() {
     return;
   }
   status.textContent = "فریمور " + match[1] + " شناسایی شد؛ میزبان یکپارچه در حال باز شدن است...";
-  window.location.href = "g2all/";
+  var target = "g2all/";
+  if (fw >= 9.00 && fw <= 9.60) {
+    target = "ps4aio/900/version-selector.html";
+  } else if (fw >= 10.00 && fw <= 11.02) {
+    target = "ps4aio/css/version-selector.html";
+  } else if (fw >= 11.50 && fw <= 12.02) {
+    target = "g2all/";
+  } else if (fw >= 12.50 && fw <= 14.02) {
+    target = "afterglow/index.html";
+  }
+  window.location.href = target;
 }
 </script>
 
