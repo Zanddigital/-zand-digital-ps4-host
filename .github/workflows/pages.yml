@@ -47,7 +47,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for rel in ("900/version-selector.html", "css/version-selector.html"):
+          for rel in ("700/version-selector.html", "900/version-selector.html", "css/version-selector.html"):
               page = Path("ps4aio") / rel
               source = page.read_text(encoding="utf-8")
               old = "return '/webkit/';"
