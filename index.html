@@ -46,6 +46,17 @@ footer{text-align:center;color:#8f9aaa;font-size:11px;line-height:2.1;margin-top
 footer b{color:#e7ebf2}
 footer a{color:#ff8794;text-decoration:none}
 @media(max-width:520px){main{padding-top:17px}.hero,.panel{padding:16px}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.version{border-radius:13px;padding:9px}.version strong{font-size:clamp(19px,5vw,25px)}.range-numbers span{font-size:clamp(20px,5vw,25px)}}
+
+.launch-screen{background:linear-gradient(145deg,#171b25,#0d1118);border:1px solid #71313b;border-radius:18px;padding:22px;margin:14px 0;text-align:center;box-shadow:0 12px 32px #0005}
+.launch-screen[hidden]{display:none}
+.launch-screen .host-tag{display:inline-block;padding:6px 12px;border:1px solid #61303a;border-radius:99px;color:#ff9aa5;font-size:11px}
+.launch-screen h2{font-size:clamp(21px,4vw,28px);margin:14px 0 8px}
+.launch-screen p{font-size:12px;color:#b8c1ce;line-height:2;margin:8px 0}
+.launch-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px;margin:18px auto 0}
+.launch-btn,.back-btn{display:block;width:100%;padding:15px 16px;border-radius:12px;text-decoration:none;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+.launch-btn{background:linear-gradient(120deg,#9d1429,#ed3348);border:1px solid #ff8794;color:white}
+.back-btn{background:#121822;border:1px solid #343e4c;color:#e7ebf2}
+.launch-note{font-size:10px!important;color:#9da8b7!important}
 </style>
 </head>
 <body>
@@ -65,6 +76,7 @@ footer a{color:#ff8794;text-decoration:none}
 </svg>
 <p>مرجع تخصصی بازی و خدمات کنسول</p>
 </header>
+<section class="launch-screen" id="launchScreen" hidden aria-live="polite"><span class="host-tag">ZAND DIGITAL · PRIVATE LAUNCHER</span><h2 id="launchTitle">آماده‌سازی میزبان</h2><p id="launchDescription">میزبان سازگار با فریمور انتخاب‌شده آماده باز شدن است.</p><div class="launch-actions"><a class="launch-btn" id="launchNow" href="#">ورود به محیط اجرای هاست</a><a class="back-btn" href="./">بازگشت به انتخاب فریمور</a></div><p class="launch-note">برای حفظ سازگاری مرورگر PS4، محیط اجرای هاست در همان دامنه و به‌صورت صفحه اصلی باز می‌شود؛ از iframe استفاده نمی‌کنیم.</p></section>
 <section class="hero">
 <div class="eyebrow">PLAYSTATION 4 · HOST</div>
 <h2>هاست اختصاصی پلی‌استیشن ۴</h2>
@@ -77,15 +89,15 @@ footer a{color:#ff8794;text-decoration:none}
 <h3>انتخاب فریمور دستگاه</h3>
 <p class="sub">کادر «۵ تا ۱۴.۰۲» میزبان یکپارچه را باز می‌کند. این میزبان فقط فریمورهای دقیقاً پشتیبانی‌شده در صفحه خودش را می‌پذیرد؛ همه نسخه‌های بین ۵ تا ۱۴.۰۲ پشتیبانی نمی‌شوند.</p>
 <div class="grid" id="firmware-grid">
-<a class="version range-card" href="g2all/index.html" aria-label="۵ تا ۱۴.۰۲"><strong class="range-numbers"><span>5.00</span><i>تا</i><span>14.02</span></strong></a>
-<a class="version" href="ps4aio/505/index.html" aria-label="5.05"><strong>5.05</strong></a>
-<a class="version" href="ps4aio/672/index.html" aria-label="6.72"><strong>6.72</strong></a>
-<a class="version range-card" href="ps4aio/700/version-selector.html" aria-label="7.00 تا 8.52"><strong class="range-numbers"><span>7.00</span><i>تا</i><span>8.52</span></strong></a>
-<a class="version range-card" href="ps4aio/900/version-selector.html" aria-label="9.00 تا 9.60"><strong class="range-numbers"><span>9.00</span><i>تا</i><span>9.60</span></strong></a>
-<a class="version range-card" href="ps4aio/css/version-selector.html" aria-label="10.00 تا 11.02"><strong class="range-numbers"><span>10.00</span><i>تا</i><span>11.02</span></strong></a>
-<a class="version range-card" href="ps4aio/slopkit/version-selector.html" aria-label="11.50 تا 13.00"><strong class="range-numbers"><span>11.50</span><i>تا</i><span>13.00</span></strong></a>
-<a class="version range-card" href="ps4aio/relapse/version-selector.html" aria-label="13.02 تا 13.52"><strong class="range-numbers"><span>13.02</span><i>تا</i><span>13.52</span></strong></a>
-<a class="version range-card" href="afterglow/index.html" aria-label="14.00 تا 14.02"><strong class="range-numbers"><span>14.00</span><i>تا</i><span>14.02</span></strong></a>
+<a class="version range-card" href="?host=unified" aria-label="۵ تا ۱۴.۰۲"><strong class="range-numbers"><span>5.00</span><i>تا</i><span>14.02</span></strong></a>
+<a class="version" href="?host=505" aria-label="5.05"><strong>5.05</strong></a>
+<a class="version" href="?host=672" aria-label="6.72"><strong>6.72</strong></a>
+<a class="version range-card" href="?host=700" aria-label="7.00 تا 8.52"><strong class="range-numbers"><span>7.00</span><i>تا</i><span>8.52</span></strong></a>
+<a class="version range-card" href="?host=900" aria-label="9.00 تا 9.60"><strong class="range-numbers"><span>9.00</span><i>تا</i><span>9.60</span></strong></a>
+<a class="version range-card" href="?host=1000" aria-label="10.00 تا 11.02"><strong class="range-numbers"><span>10.00</span><i>تا</i><span>11.02</span></strong></a>
+<a class="version range-card" href="?host=1150" aria-label="11.50 تا 13.00"><strong class="range-numbers"><span>11.50</span><i>تا</i><span>13.00</span></strong></a>
+<a class="version range-card" href="?host=1302" aria-label="13.02 تا 13.52"><strong class="range-numbers"><span>13.02</span><i>تا</i><span>13.52</span></strong></a>
+<a class="version range-card" href="?host=1400" aria-label="14.00 تا 14.02"><strong class="range-numbers"><span>14.00</span><i>تا</i><span>14.02</span></strong></a>
 </div>
 <div class="info"><b>راهنمای سریع:</b> مرورگر PS4 را باز کنید، آدرس هاست را وارد کنید و فریمور دقیق دستگاه را بزنید. در صفحه Afterglow می‌توانید GoldHEN یا ps4-hen را انتخاب کنید. بعد از هر بار راه‌اندازی مجدد کنسول، اجرای دوباره جیلبریک لازم است.</div>
 <div class="warn"><b>توجه:</b> فریمورهای پشتیبانی‌شده در کارت‌ها به‌صورت بازه‌های مشخص نمایش داده شده‌اند؛ نسخه‌های خارج از این بازه‌ها را انتخاب نکنید. برای استفاده آفلاین، کش همان میزبان را ابتدا با اینترنت کامل نصب کنید. باز شدن صفحه به‌تنهایی موفقیت اجرای آفلاین را ثابت نمی‌کند.</div>
@@ -107,31 +119,49 @@ footer a{color:#ff8794;text-decoration:none}
 </main>
 
 <script>
-function autoDetectHost() {
-  var ua = navigator.userAgent || "";
-  var match = ua.match(/PlayStation\\s+4[\\/ ]([\\d.]+)/i);
-  var status = document.getElementById("autoHostStatus");
-  if (!match) {
-    status.textContent = "فریمور از این مرورگر قابل تشخیص نیست. برای انتخاب دستی، کارت نسخه را بزنید.";
-    return;
-  }
-  var fw = parseFloat(match[1]);
-  var target = null;
-  if (fw === 5.05) target = "ps4aio/505/index.html";
-  else if (fw === 6.72) target = "ps4aio/672/index.html";
-  else if (fw >= 7.00 && fw <= 8.52) target = "ps4aio/700/version-selector.html";
-  else if (fw >= 9.00 && fw <= 9.60) target = "ps4aio/900/version-selector.html";
-  else if (fw >= 10.00 && fw <= 11.02) target = "ps4aio/css/version-selector.html";
-  else if (fw >= 11.50 && fw <= 13.00) target = "ps4aio/slopkit/version-selector.html";
-  else if (fw >= 13.02 && fw <= 13.52) target = "ps4aio/relapse/version-selector.html";
-  else if (fw >= 14.00 && fw <= 14.02) target = "afterglow/index.html";
-  if (!target) {
-    status.textContent = "فریمور " + match[1] + " در حال حاضر مسیر میزبان مشخصی در این فهرست ندارد.";
-    return;
-  }
-  status.textContent = "فریمور " + match[1] + " شناسایی شد؛ مسیر میزبان مربوط در حال باز شدن است...";
-  window.location.href = target;
+var ZD_HOSTS = {
+  unified:{title:"میزبان یکپارچه · ۵.۰۵ تا ۱۴.۰۲",description:"این گزینه فقط نسخه‌هایی را می‌پذیرد که داخل میزبان یکپارچه پشتیبانی شده‌اند.",path:"g2all/index.html"},
+  "505":{title:"میزبان فریمور ۵.۰۵",description:"محیط اجرای مخصوص فریمور ۵.۰۵.",path:"ps4aio/505/index.html"},
+  "672":{title:"میزبان فریمور ۶.۷۲",description:"محیط اجرای مخصوص فریمور ۶.۷۲.",path:"ps4aio/672/index.html"},
+  "700":{title:"میزبان فریمورهای ۷.۰۰ تا ۸.۵۲",description:"پس از ورود، نسخه دقیق دستگاه را در انتخاب‌گر میزبان مشخص کنید.",path:"ps4aio/700/version-selector.html"},
+  "900":{title:"میزبان فریمورهای ۹.۰۰ تا ۹.۶۰",description:"پس از ورود، نسخه دقیق دستگاه را در انتخاب‌گر میزبان مشخص کنید.",path:"ps4aio/900/version-selector.html"},
+  "1000":{title:"میزبان فریمورهای ۱۰.۰۰ تا ۱۱.۰۲",description:"پس از ورود، نسخه دقیق دستگاه را در انتخاب‌گر میزبان مشخص کنید.",path:"ps4aio/css/version-selector.html"},
+  "1150":{title:"میزبان فریمورهای ۱۱.۵۰ تا ۱۳.۰۰",description:"این مسیر از میزبان سازگار Slopkit استفاده می‌کند.",path:"ps4aio/slopkit/version-selector.html"},
+  "1302":{title:"میزبان فریمورهای ۱۳.۰۲ تا ۱۳.۵۲",description:"این مسیر از میزبان سازگار Relapse استفاده می‌کند.",path:"ps4aio/relapse/version-selector.html"},
+  "1400":{title:"میزبان فریمورهای ۱۴.۰۰ تا ۱۴.۰۲",description:"محیط اجرای Afterglow در دامنه ZAND DIGITAL میزبانی می‌شود.",path:"afterglow/index.html"}
+};
+function showHostLaunch(key){
+  var host=ZD_HOSTS[key];
+  if(!host)return false;
+  document.getElementById("launchTitle").textContent=host.title;
+  document.getElementById("launchDescription").textContent=host.description;
+  document.getElementById("launchNow").href=host.path;
+  document.getElementById("launchScreen").hidden=false;
+  document.querySelectorAll("main > .hero, main > .panel").forEach(function(el){el.hidden=true;});
+  document.title="ZAND DIGITAL | "+host.title;
+  return true;
 }
+function autoDetectHost() {
+  var ua=navigator.userAgent||"";
+  var match=ua.match(/PlayStation\\s+4[\\/ ]([\\d.]+)/i);
+  var status=document.getElementById("autoHostStatus");
+  if(!match){status.textContent="فریمور از این مرورگر قابل تشخیص نیست. برای انتخاب دستی، کارت نسخه را بزنید.";return;}
+  var fw=parseFloat(match[1]),key=null;
+  if(fw===5.05)key="505";
+  else if(fw===6.72)key="672";
+  else if(fw>=7&&fw<=8.52)key="700";
+  else if(fw>=9&&fw<=9.60)key="900";
+  else if(fw>=10&&fw<=11.02)key="1000";
+  else if(fw>=11.50&&fw<=13)key="1150";
+  else if(fw>=13.02&&fw<=13.52)key="1302";
+  else if(fw>=14&&fw<=14.02)key="1400";
+  if(!key){status.textContent="فریمور "+match[1]+" در فهرست مسیرهای فعلی قرار ندارد.";return;}
+  window.location.href="?host="+key;
+}
+(function(){
+  var key=new URLSearchParams(window.location.search).get("host");
+  if(key)showHostLaunch(key);
+})();
 </script>
 
 </body>
