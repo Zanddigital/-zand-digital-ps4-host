@@ -139,7 +139,8 @@ function showHostLaunch(key){
   document.getElementById("launchDescription").textContent=host.description;
   document.getElementById("launchNow").href=host.path;
   document.getElementById("launchScreen").hidden=false;
-  document.querySelectorAll("main > .hero, main > .panel").forEach(function(el){el.hidden=true;});
+  var sections=document.querySelectorAll("main > .hero, main > .panel");
+  for(var i=0;i<sections.length;i++){sections[i].setAttribute("hidden","hidden");}
   document.title="ZAND DIGITAL | "+host.title;
   return true;
 }
@@ -163,7 +164,7 @@ function autoDetectHost() {
 (function(){
   var query=window.location.search.match(/[?&]host=([a-z0-9]+)/i);
   var key=query?query[1]:null;
-  if(key)showHostLaunch(key);
+  if(key){showHostLaunch(key);}
 })();
 </script>
 
