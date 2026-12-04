@@ -143,7 +143,7 @@ function showHostLaunch(key){
 }
 function autoDetectHost() {
   var ua=navigator.userAgent||"";
-  var match=ua.match(/PlayStation\\s+4[\\/ ]([\\d.]+)/i);
+  var match=ua.match(/PlayStation\s+4[\/ ]([\d.]+)/i);
   var status=document.getElementById("autoHostStatus");
   if(!match){status.textContent="فریمور از این مرورگر قابل تشخیص نیست. برای انتخاب دستی، کارت نسخه را بزنید.";return;}
   var fw=parseFloat(match[1]),key=null;
