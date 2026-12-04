@@ -23,7 +23,9 @@ header p{margin:0;color:var(--muted);font-size:13px}
 .hero p{font-size:13px;line-height:2;color:#b1bac8;margin:0}
 .pill{display:inline-block;margin-top:13px;padding:7px 12px;border:1px solid #51303a;border-radius:99px;color:#ff9aa5;font-size:11px}
 .auto-launch{display:block;width:min(100%,390px);margin:18px auto 0;padding:15px 18px;border:1px solid #ed3348;border-radius:12px;background:linear-gradient(135deg,#a9142b,#ed3348);color:#fff;font:700 15px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px #ed334833}
-.auto-launch:focus{outline:2px solid #fff;outline-offset:3px}\n.unified-launch{display:block;width:min(100%,520px);margin:14px auto 8px;padding:17px 18px;border:1px solid #ff8794;border-radius:14px;background:linear-gradient(120deg,#8d1022,#ed3348 55%,#7d101f);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 10px 28px #ed334833}\n.unified-launch small{display:block;margin-top:7px;font-size:11px;font-weight:400;color:#ffe1e5;line-height:1.8}
+.auto-launch:focus{outline:2px solid #fff;outline-offset:3px}
+.unified-launch{display:block;width:min(100%,520px);margin:14px auto 8px;padding:17px 18px;border:1px solid #ff8794;border-radius:14px;background:linear-gradient(120deg,#8d1022,#ed3348 55%,#7d101f);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 10px 28px #ed334833}
+.unified-launch small{display:block;margin-top:7px;font-size:11px;font-weight:400;color:#ffe1e5;line-height:1.8}
 #autoHostStatus{min-height:22px;margin-top:10px;color:#ffb1ba;font-size:11px;line-height:1.8}
 .panel h3{margin:0 0 6px;font-size:16px}
 .sub{color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 15px}
@@ -159,7 +161,8 @@ function autoDetectHost() {
   window.location.href="?host="+key;
 }
 (function(){
-  var query=window.location.search.match(/[?&]host=([a-z0-9]+)/i);\n  var key=query?query[1]:null;
+  var query=window.location.search.match(/[?&]host=([a-z0-9]+)/i);
+  var key=query?query[1]:null;
   if(key)showHostLaunch(key);
 })();
 </script>
