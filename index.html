@@ -27,13 +27,14 @@ header p{margin:0;color:var(--muted);font-size:13px}
 #autoHostStatus{min-height:22px;margin-top:10px;color:#ffb1ba;font-size:11px;line-height:1.8}
 .panel h3{margin:0 0 6px;font-size:16px}
 .sub{color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
-.version{display:block;text-decoration:none;color:var(--white);text-align:center;padding:17px 9px;border-radius:13px;border:1px solid #303846;background:#0b0f16;transition:border-color .15s,transform .15s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.version{aspect-ratio:1/1;min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--white);text-align:center;padding:12px;border-radius:15px;border:1px solid #303846;background:#0b0f16;transition:border-color .15s,transform .15s}
 .version:hover,.version:focus{border-color:var(--red);outline:none;transform:translateY(-2px)}
-.version strong{display:block;font-size:23px;direction:ltr}
-.version small{display:block;color:#aab4c3;font-size:10px;line-height:1.8;margin-top:7px}
-.version em{display:inline-block;font-style:normal;font-size:9px;color:#ff9aa5;margin-top:7px}
-.range-card{display:flex;align-items:center;justify-content:center;border-color:#ed3348;background:linear-gradient(145deg,#24121a,#11151d);box-shadow:inset 0 0 18px #ed33481c}.range-card strong{font-size:clamp(20px,3vw,25px);color:#ff8794;direction:rtl}
+.version strong{display:block;font-size:clamp(21px,2.7vw,29px);line-height:1.35;direction:ltr}
+.version.range-card{border-color:#ed3348;background:linear-gradient(145deg,#24121a,#11151d);box-shadow:inset 0 0 18px #ed33481c}
+.range-numbers{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ff8794;direction:ltr}
+.range-numbers span{white-space:nowrap;font-size:clamp(21px,2.5vw,27px);line-height:1.2}
+.range-numbers i{font-style:normal;font-size:13px;line-height:1.2;color:#f4b4bc}
 .info,.warn{font-size:11px;line-height:2;padding:12px 14px;border-radius:11px;margin-top:14px}
 .info{background:#121c27;border-right:3px solid #528db8;color:#c5dced}
 .warn{background:#24191a;border-right:3px solid #d88a42;color:#f0d2b4}
@@ -44,7 +45,7 @@ header p{margin:0;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#8f9aaa;font-size:11px;line-height:2.1;margin-top:22px}
 footer b{color:#e7ebf2}
 footer a{color:#ff8794;text-decoration:none}
-@media(max-width:520px){main{padding-top:17px}.hero,.panel{padding:16px}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding-top:17px}.hero,.panel{padding:16px}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.version{border-radius:13px;padding:9px}.version strong{font-size:clamp(19px,5vw,25px)}.range-numbers span{font-size:clamp(20px,5vw,25px)}}
 </style>
 </head>
 <body>
@@ -76,15 +77,15 @@ footer a{color:#ff8794;text-decoration:none}
 <h3>انتخاب فریمور دستگاه</h3>
 <p class="sub">کادر «۵ تا ۱۴.۰۲» میزبان یکپارچه را باز می‌کند. این میزبان فقط فریمورهای دقیقاً پشتیبانی‌شده در صفحه خودش را می‌پذیرد؛ همه نسخه‌های بین ۵ تا ۱۴.۰۲ پشتیبانی نمی‌شوند.</p>
 <div class="grid" id="firmware-grid">
-<a class="version range-card" href="g2all/index.html" aria-label="۵ تا ۱۴.۰۲"><strong>۵ تا ۱۴.۰۲</strong></a>
+<a class="version range-card" href="g2all/index.html" aria-label="۵ تا ۱۴.۰۲"><strong class="range-numbers"><span>5.00</span><i>تا</i><span>14.02</span></strong></a>
 <a class="version" href="ps4aio/505/index.html" aria-label="5.05"><strong>5.05</strong></a>
 <a class="version" href="ps4aio/672/index.html" aria-label="6.72"><strong>6.72</strong></a>
-<a class="version" href="ps4aio/700/version-selector.html" aria-label="7.00 تا 8.52"><strong>7.00 – 8.52</strong></a>
-<a class="version" href="ps4aio/900/version-selector.html" aria-label="9.00 تا 9.60"><strong>9.00 – 9.60</strong></a>
-<a class="version" href="ps4aio/css/version-selector.html" aria-label="10.00 تا 11.02"><strong>10.00 – 11.02</strong></a>
-<a class="version" href="ps4aio/slopkit/version-selector.html" aria-label="11.50 تا 13.00"><strong>11.50 – 13.00</strong></a>
-<a class="version" href="ps4aio/relapse/version-selector.html" aria-label="13.02 تا 13.52"><strong>13.02 – 13.52</strong></a>
-<a class="version" href="afterglow/index.html" aria-label="14.00 تا 14.02"><strong>14.00 – 14.02</strong></a>
+<a class="version range-card" href="ps4aio/700/version-selector.html" aria-label="7.00 تا 8.52"><strong class="range-numbers"><span>7.00</span><i>تا</i><span>8.52</span></strong></a>
+<a class="version range-card" href="ps4aio/900/version-selector.html" aria-label="9.00 تا 9.60"><strong class="range-numbers"><span>9.00</span><i>تا</i><span>9.60</span></strong></a>
+<a class="version range-card" href="ps4aio/css/version-selector.html" aria-label="10.00 تا 11.02"><strong class="range-numbers"><span>10.00</span><i>تا</i><span>11.02</span></strong></a>
+<a class="version range-card" href="ps4aio/slopkit/version-selector.html" aria-label="11.50 تا 13.00"><strong class="range-numbers"><span>11.50</span><i>تا</i><span>13.00</span></strong></a>
+<a class="version range-card" href="ps4aio/relapse/version-selector.html" aria-label="13.02 تا 13.52"><strong class="range-numbers"><span>13.02</span><i>تا</i><span>13.52</span></strong></a>
+<a class="version range-card" href="afterglow/index.html" aria-label="14.00 تا 14.02"><strong class="range-numbers"><span>14.00</span><i>تا</i><span>14.02</span></strong></a>
 </div>
 <div class="info"><b>راهنمای سریع:</b> مرورگر PS4 را باز کنید، آدرس هاست را وارد کنید و فریمور دقیق دستگاه را بزنید. در صفحه Afterglow می‌توانید GoldHEN یا ps4-hen را انتخاب کنید. بعد از هر بار راه‌اندازی مجدد کنسول، اجرای دوباره جیلبریک لازم است.</div>
 <div class="warn"><b>توجه:</b> فریمورهای پشتیبانی‌شده در کارت‌ها به‌صورت بازه‌های مشخص نمایش داده شده‌اند؛ نسخه‌های خارج از این بازه‌ها را انتخاب نکنید. برای استفاده آفلاین، کش همان میزبان را ابتدا با اینترنت کامل نصب کنید. باز شدن صفحه به‌تنهایی موفقیت اجرای آفلاین را ثابت نمی‌کند.</div>
