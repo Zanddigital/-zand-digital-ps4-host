@@ -159,7 +159,7 @@ function autoDetectHost() {
   window.location.href="?host="+key;
 }
 (function(){
-  var key=new URLSearchParams(window.location.search).get("host");
+  var query=window.location.search.match(/[?&]host=([a-z0-9]+)/i);\n  var key=query?query[1]:null;
   if(key)showHostLaunch(key);
 })();
 </script>
